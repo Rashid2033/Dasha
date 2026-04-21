@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Даши ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff75a0;
+            --soft-purple: #845ef7;
+            --bg-gradient: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-gradient);
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 600px;
+            width: 100%;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #d81b60;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        p {
+            font-size: 1.8rem;
+            color: #6a1b9a;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        #yesBtn {
+            background-color: var(--primary-pink);
+            color: white;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #ff4081;
+        }
+
+        #noBtn {
+            background-color: #ffffff;
+            color: #777;
+            position: absolute;
+            left: 55%;
+        }
+
+        /* Эффект конфетти/сердечек */
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: var(--primary-pink);
+            user-select: none;
+            pointer-events: none;
+            animation: moveHearts 4s linear infinite;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            p { font-size: 1.3rem; }
+            .buttons { flex-direction: column; align-items: center; height: 150px; }
+            #noBtn { position: absolute; left: auto; top: 80px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Даша, я тебя люблю 💖</h1>
+        <p>ГАЗ со мной встречаться?)</p>
+        
+        <div class="buttons">
+            <button id="yesBtn">Да ❤️</button>
+            <button id="noBtn">Нет 💔</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const container = document.querySelector('.container');
+
+        // Функция убегающей кнопки
+        noBtn.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+
+        // Клик по "Да"
+        yesBtn.addEventListener('click', () => {
+            container.innerHTML = `
+                <h1 style="font-size: 4rem;">Урааа! ❤️</h1>
+                <p>Ты сделала меня самым счастливым!</p>
+                <div style="font-size: 50px;">🥰🌹✨</div>
+            `;
+            startHearts();
+        });
+
+        // Фон из сердечек
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        function startHearts() {
+            setInterval(createHeart, 300);
+        }
+
+        // Запускаем немного сердечек сразу для атмосферы
+        setInterval(createHeart, 1000);
+    </script>
+</body>
+</html>
